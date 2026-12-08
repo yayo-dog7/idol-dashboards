@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットを開く - Muse中継</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #121417; color: #e8e8e8;
+    font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { width: 100%; max-width: 420px; background: #1c1f24; border: 1px solid #2c313a;
+    border-radius: 16px; padding: 28px 24px; text-align: center; }
+  h1 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
+  p { font-size: 13px; color: #9aa0a8; line-height: 1.7; margin: 0 0 16px; }
+  .id { font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;
+    word-break: break-all; background: #121417; border: 1px solid #2c313a;
+    border-radius: 8px; padding: 8px 10px; margin-bottom: 16px; }
+  .btn { display: block; width: 100%; padding: 12px; border-radius: 10px; border: 0;
+    font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+  .btn-open { background: #7dd3fc; color: #0b1220; }
+  .btn-copy { background: transparent; color: #e8e8e8; border: 1px solid #3a4048; }
+  input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #3a4048;
+    background: #121417; color: #e8e8e8; font-size: 14px; margin-bottom: 10px; }
+  .note { font-size: 11px; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1 id="title">チャットを開いています…</h1>
+  <p id="desc">Museアプリへ移動します。</p>
+  <div class="id" id="idbox" hidden></div>
+  <button class="btn btn-open" id="openBtn" hidden>チャットを開く</button>
+  <button class="btn btn-copy" id="copyBtn" hidden>IDをコピー</button>
+  <div id="form" hidden>
+    <input id="input" type="text" placeholder="チャットID またはリンクを貼り付け" autocomplete="off">
+    <button class="btn btn-open" id="goBtn">開く</button>
+  </div>
+  <p class="note">開かない場合は「チャットを開く」をタップしてください。</p>
+</div>
+<script>
+(function () {
+  var UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+  function idFromLocation() {
+    var params = new URLSearchParams(window.location.search);
+    var keys = ["id", "chat", "c", "chat_id"];
+    for (var i = 0; i < keys.length; i++) {
+      var v = params.get(keys[i]);
+      if (v) return v;
+    }
+    var m = window.location.pathname.match(/([0-9a-fA-F]{8}-[0-9a-fA-F-]{27,35})/);
+    if (m) return m[1];
+    if (window.location.hash) return window.location.hash.slice(1);
+    return null;
+  }
+  function extractId(s) {
+    if (!s) return null;
+    var m = s.match(/[?&#](?:id|chat|c|chat_id)=([^&#\s]+)/i);
+    if (m) return decodeURIComponent(m[1]);
+    m = s.match(/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/);
+    return m ? m[1] : s.trim();
+  }
+  function deepLink(id) { return "hatch://thread/" + encodeURIComponent(id); }
+  var title = document.getElementById("title");
+  var desc = document.getElementById("desc");
+  var idbox = document.getElementById("idbox");
+  var openBtn = document.getElementById("openBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var form = document.getElementById("form");
+  var input = document.getElementById("input");
+  var tried = false;
+  function tryOpen(id) {
+    if (tried) return;
+    tried = true;
+    window.location.assign(deepLink(id));
+  }
+  function showRelay(id) {
+    title.textContent = "チャットを開いています…";
+    desc.textContent = "Museアプリへ移動します。";
+    idbox.textContent = id;
+    idbox.hidden = false;
+    openBtn.hidden = false;
+    copyBtn.hidden = false;
+    openBtn.onclick = function () { tried = false; tryOpen(id); };
+    copyBtn.onclick = function () {
+      var done = function () { copyBtn.textContent = "コピーしました"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(done, function () { fallbackCopy(id, done); });
+      } else { fallbackCopy(id, done); }
+    };
+    setTimeout(function () { tryOpen(id); }, 600);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  function showForm() {
+    title.textContent = "チャットIDを入力";
+    desc.textContent = "開きたいチャットのIDまたはリンクを貼り付けてください。";
+    form.hidden = false;
+    document.getElementById("goBtn").onclick = function () {
+      var id = extractId(input.value);
+      if (id && UUID_RE.test(id)) {
+        history.replaceState(null, "", "?id=" + encodeURIComponent(id));
+        form.hidden = true;
+        showRelay(id);
+      } else {
+        desc.textContent = "IDの形式が正しくありません。UUIDを貼り付けてください。";
+      }
+    };
+  }
+  var rawId = idFromLocation();
+  var id = extractId(rawId);
+  if (rawId && UUID_RE.test(id)) { showRelay(id); } else { showForm(); }
+})();
+</script>
+</body>
+</html>
