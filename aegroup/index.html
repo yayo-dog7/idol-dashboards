@@ -352,14 +352,14 @@ section,.card,.hero,footer{min-width:0;max-width:100%}
     </figure>
     <p style="font-size:12px;color:var(--muted);font-weight:700;margin:6px 2px 0">写真：STARTO ENTERTAINMENT公式サイト</p>
     <div class="meta">
-      <span>更新日：2026年12月28日（月）</span>
+      <span>更新日：2026年12月29日（火）</span>
       <span>出典：STARTO ENTERTAINMENT公式サイト</span>
     </div>
   </header>
 
   <!-- SCHEDULE -->
   <section aria-labelledby="sched-h">
-    <div class="sec-head"><span class="num">1</span><div><h2 id="sched-h">テレビ・ラジオの予定</h2><p>公式サイトで発表された毎週レギュラー番組と単発出演です（2026年12月28日時点）。表示は時間、チャンネル、番組名の順です。チャンネル番号は神奈川の地上デジタル放送の番号です。</p></div></div>
+    <div class="sec-head"><span class="num">1</span><div><h2 id="sched-h">テレビ・ラジオの予定</h2><p>公式サイトで発表された毎週レギュラー番組と単発出演です（2026年12月29日時点）。表示は時間、チャンネル、番組名の順です。チャンネル番号は神奈川の地上デジタル放送の番号です。</p></div></div>
     <div class="view-toggle" role="group" aria-label="表示の切り替え">
       <button type="button" data-view="list" aria-pressed="true">リスト表示</button>
       <button type="button" data-view="cal" aria-pressed="false">カレンダー表示</button>
@@ -618,7 +618,7 @@ section,.card,.hero,footer{min-width:0;max-width:100%}
         <button type="button" id="nextMonthBtn">次の月 ▶</button>
       </div>
       <div id="calMonths"></div>
-      <p class="cal-note">色の丸印は出演メンバーのカラーです（4色はAぇ! group全員）。各日付には時間、チャンネル、番組名の順に表示しています。毎週レギュラーは該当曜日に、単発出演は放送日に掲載しています。青枠は本日（12月28日）です。</p>
+      <p class="cal-note">色の丸印は出演メンバーのカラーです（4色はAぇ! group全員）。各日付には時間、チャンネル、番組名の順に表示しています。毎週レギュラーは該当曜日に、単発出演は放送日に掲載しています。青枠は本日（12月29日）です。</p>
     </div>
   </section>
 
@@ -627,6 +627,15 @@ section,.card,.hero,footer{min-width:0;max-width:100%}
     <div class="sec-head"><span class="num">2</span><div><h2 id="news-h">ニュース</h2><p>公式発表に基づくニュース（新しい順）</p></div></div>
     <div class="grid cols2">
              <article class="card news-item">
+    <div class="news-date">12月<br>28日</div>
+    <div>
+    <span class="badge" style="background:var(--ink);color:var(--bg);border:1.5px solid var(--ink)">Aぇ! group全員</span>
+    <h3 style="margin-top:8px">3rdアルバム『ENJOYN』収録「XMF 2026 Live」のダイジェスト映像を公開</h3>
+    <p style="margin:0;color:var(--muted);font-weight:700;font-size:15.5px">2027年2月17日発売の3rdアルバム『ENJOYN』初回限定盤Bに収録される「XMF 2026 Live」のダイジェスト映像が12月28日に公開されました。2026年10月に韓国・仁川で開催された『XMF 2026』での全11曲のライブ映像とビハインド映像の一部が収められています。</p>
+    <p style="margin:6px 0 0;color:var(--muted);font-weight:700;font-size:13.5px">出典：ORICON NEWS</p>
+    </div>
+    </article>
+    <article class="card news-item">
     <div class="news-date">12月<br>25日</div>
     <div>
     <span class="badge red">末澤誠也</span>
@@ -1106,7 +1115,7 @@ section,.card,.hero,footer{min-width:0;max-width:100%}
 
   <footer>
     <p style="margin:0 0 6px"><b>出典：</b>STARTO ENTERTAINMENT公式サイト（出演情報・ニュース・公演情報・リリース情報・プロフィール）。放送時刻や出演は変更される場合があります。チャンネル番号は神奈川の地上デジタル放送の番号です。関西ローカルの番組・ラジオには「関西」と表示しています。</p>
-    <p style="margin:0">更新日：2026年12月21日</p>
+    <p style="margin:0">更新日：2026年12月29日</p>
   </footer>
 
 </div>
@@ -1175,9 +1184,9 @@ section,.card,.hero,footer{min-width:0;max-width:100%}
     { y: 2027, m: 0, d: 3, time: '21:30', title: 'さんタク', kind: 'suezawa', dot: 'red', ch: '8CH' },
     { y: 2027, m: 0, d: 3, time: '23:55', title: 'Q＆Aぇ! 新春SP', kind: 'group', dot: 'all', ch: '8CH' }
   ];
-  var MONTHS = [ { y: 2026, m: 10 }, { y: 2026, m: 11 } ];
-  var monthIdx = 1;
-  var TODAY = { y: 2026, m: 11, d: 28};
+  var MONTHS = [ { y: 2026, m: 11 }, { y: 2027, m: 0 } ];
+  var monthIdx = 0;
+  var TODAY = { y: 2026, m: 11, d: 29};
   var DOW = ['日','月','火','水','木','金','土'];
   var calMonths = document.getElementById('calMonths');
   var calTitle = document.getElementById('calNavTitle');
